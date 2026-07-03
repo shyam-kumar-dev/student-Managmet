@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Management System</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- Loading Spinner -->
+  <div id="loader" class="loader-wrap">
+    <div class="spinner"></div>
+  </div>
+  <!-- Mobile Overlay -->
+  <div id="overlay" class="overlay"></div>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo"><i class="fa-solid fa-graduation-cap"></i></div>
+        <div>
+          <h1>EduPanel</h1>
+          <p>Admin Dashboard</p>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="#" class="nav-item active" data-page="dashboard"><i class="fa-solid fa-gauge-high"></i><span>Dashboard</span></a>
+        <a href="#" class="nav-item" data-page="students"><i class="fa-solid fa-users"></i><span>Students</span></a>
+        <a href="#" class="nav-item" data-page="add"><i class="fa-solid fa-user-plus"></i><span>Add Student</span></a>
+        <a href="#" class="nav-item" data-page="stats"><i class="fa-solid fa-chart-column"></i><span>Statistics</span></a>
+        <a href="#" class="nav-item" data-page="settings"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+        <a href="#" class="nav-item" data-page="logout"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="mini-card">
+          <i class="fa-solid fa-circle-info"></i>
+          <p>v1.0 · Premium UI</p>
+        </div>
+      </div>
+    </aside>
+    <!-- Main -->
+    <main class="main">
+      <!-- Top Navbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn menu-btn" id="menuBtn" aria-label="Toggle Menu"><i class="fa-solid fa-bars"></i></button>
+          <div class="page-title" id="pageTitle">Dashboard</div>
+        </div>
+        <div class="topbar-right">
+          <div class="search-mini">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="globalSearch" placeholder="Quick search..." />
+          </div>
+          <button class="icon-btn" id="themeBtn" aria-label="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
+          <button class="icon-btn" aria-label="Notifications"><i class="fa-solid fa-bell"></i><span class="dot"></span></button>
+          <div class="avatar-btn">
+            <div class="avatar">AD</div>
+            <div class="who">
+              <strong>Admin</strong>
+              <small>Super User</small>
+            </div>
+          </div>
+        </div>
+      </header>
+      <!-- Pages Container -->
+      <section class="content">
+        <!-- DASHBOARD -->
+        <div class="page" id="page-dashboard">
+          <div class="stats-grid">
+            <div class="stat-card glass fade-in">
+              <div class="stat-icon i-blue"><i class="fa-solid fa-users"></i></div>
+              <div>
+                <p>Total Students</p>
+                <h3 id="stTotal">0</h3>
+                <small class="up"><i class="fa-solid fa-arrow-up"></i> 12% this month</small>
+              </div>
+            </div>
+            <div class="stat-card glass fade-in">
+              <div class="stat-icon i-sky"><i class="fa-solid fa-percent"></i></div>
+              <div>
+                <p>Average Marks</p>
+                <h3 id="stAvg">0</h3>
+                <small class="up"><i class="fa-solid fa-arrow-up"></i> 3.2% higher</small>
+              </div>
+            </div>
+            <div class="stat-card glass fade-in">
+              <div class="stat-icon i-green"><i class="fa-solid fa-trophy"></i></div>
+              <div>
+                <p>Highest Marks</p>
+                <h3 id="stHigh">0</h3>
+                <small class="up"><i class="fa-solid fa-star"></i> Top scorer</small>
+              </div>
+            </div>
+            <div class="stat-card glass fade-in">
+              <div class="stat-icon i-red"><i class="fa-solid fa-chart-line"></i></div>
+              <div>
+                <p>Lowest Marks</p>
+                <h3 id="stLow">0</h3>
+                <small class="down"><i class="fa-solid fa-arrow-down"></i> Needs support</small>
+              </div>
+            </div>
+          </div>
+          <div class="dash-grid">
+            <div class="panel glass fade-in">
+              <div class="panel-head">
+                <h3><i class="fa-solid fa-clock-rotate-left"></i> Recent Students</h3>
+                <div class="search-mini">
+                  <i class="fa-solid fa-magnifying-glass"></i>
+                  <input type="text" id="dashSearch" placeholder="Search students..." />
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="table">
+                  <thead><tr><th>ID</th><th>Name</th><th>Course</th><th>Marks</th><th>Status</th></tr></thead>
+                  <tbody id="dashTable"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="panel glass fade-in">
+              <div class="panel-head"><h3><i class="fa-solid fa-bolt"></i> Quick Actions</h3></div>
+              <div class="quick-actions">
+                <button class="qa-btn ripple" data-goto="add"><i class="fa-solid fa-user-plus"></i> Add Student</button>
+                <button class="qa-btn ripple" data-goto="students"><i class="fa-solid fa-list"></i> View All</button>
+                <button class="qa-btn ripple" data-goto="stats"><i class="fa-solid fa-chart-pie"></i> Statistics</button>
+                <button class="qa-btn ripple" data-goto="settings"><i class="fa-solid fa-sliders"></i> Settings</button>
+              </div>
+              <div class="perf">
+                <h4>Performance Overview</h4>
+                <div class="perf-item"><span>Excellent (85+)</span><div class="bar"><div class="fill" id="perfEx"></div></div></div>
+                <div class="perf-item"><span>Good (70-84)</span><div class="bar"><div class="fill" id="perfGd"></div></div></div>
+                <div class="perf-item"><span>Average (50-69)</span><div class="bar"><div class="fill" id="perfAv"></div></div></div>
+                <div class="perf-item"><span>Below (0-49)</span><div class="bar"><div class="fill" id="perfLo"></div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- STUDENTS -->
+        <div class="page hidden" id="page-students">
+          <div class="panel glass fade-in">
+            <div class="panel-head wrap">
+              <h3><i class="fa-solid fa-users"></i> All Students</h3>
+              <div class="toolbar">
+                <div class="search-mini">
+                  <i class="fa-solid fa-magnifying-glass"></i>
+                  <input type="text" id="studentsSearch" placeholder="Search by name/email/id" />
+                </div>
+                <select id="filterCourse"><option value="">All Courses</option></select>
+                <select id="filterGender">
+                  <option value="">All Genders</option>
+                  <option>Male</option><option>Female</option><option>Other</option>
+                </select>
+                <select id="sortBy">
+                  <option value="">Sort By</option>
+                  <option value="name">Name (A-Z)</option>
+                  <option value="marks">Marks (High-Low)</option>
+                </select>
+                <button class="btn primary ripple" data-goto="add"><i class="fa-solid fa-plus"></i> Add</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr><th>ID</th><th>Name</th><th>Age</th><th>Gender</th><th>Course</th><th>Marks</th><th>Email</th><th>Actions</th></tr>
+                </thead>
+                <tbody id="studentsTable"></tbody>
+              </table>
+              <div id="emptyState" class="empty hidden">
+                <i class="fa-solid fa-inbox"></i>
+                <h4>No students found</h4>
+                <p>Try adjusting your filters or add a new student.</p>
+              </div>
+            </div>
+            <div class="pagination" id="pagination"></div>
+          </div>
+        </div>
+        <!-- ADD / EDIT -->
+        <div class="page hidden" id="page-add">
+          <div class="panel glass narrow fade-in">
+            <div class="panel-head"><h3 id="formTitle"><i class="fa-solid fa-user-plus"></i> Add Student</h3></div>
+            <form id="studentForm" class="form" novalidate>
+              <input type="hidden" id="fId" />
+              <div class="grid-2">
+                <div class="field">
+                  <label>Full Name</label>
+                  <input type="text" id="fName" placeholder="John Doe" />
+                  <small class="err" data-err="fName"></small>
+                </div>
+                <div class="field">
+                  <label>Age</label>
+                  <input type="number" id="fAge" placeholder="18" />
+                  <small class="err" data-err="fAge"></small>
+                </div>
+                <div class="field">
+                  <label>Gender</label>
+                  <select id="fGender">
+                    <option value="">Select...</option>
+                    <option>Male</option><option>Female</option><option>Other</option>
+                  </select>
+                  <small class="err" data-err="fGender"></small>
+                </div>
+                <div class="field">
+                  <label>Course</label>
+                  <select id="fCourse">
+                    <option value="">Select...</option>
+                    <option>Computer Science</option>
+                    <option>Business</option>
+                    <option>Engineering</option>
+                    <option>Design</option>
+                    <option>Mathematics</option>
+                    <option>Physics</option>
+                  </select>
+                  <small class="err" data-err="fCourse"></small>
+                </div>
+                <div class="field">
+                  <label>Marks (0-100)</label>
+                  <input type="number" id="fMarks" placeholder="85" />
+                  <small class="err" data-err="fMarks"></small>
+                </div>
+                <div class="field">
+                  <label>Email</label>
+                  <input type="email" id="fEmail" placeholder="student@example.com" />
+                  <small class="err" data-err="fEmail"></small>
+                </div>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn primary ripple" id="saveBtn"><i class="fa-solid fa-floppy-disk"></i> Save Student</button>
+                <button type="button" class="btn ghost ripple" id="resetBtn"><i class="fa-solid fa-rotate"></i> Reset</button>
+                <button type="button" class="btn ghost ripple hidden" id="cancelEditBtn"><i class="fa-solid fa-xmark"></i> Cancel</button>
+              </div>
+            </form>
+          </div>
+        </div>
+        <!-- DETAILS -->
+        <div class="page hidden" id="page-details">
+          <div class="panel glass narrow fade-in">
+            <div class="profile" id="profileCard"></div>
+          </div>
+        </div>
+        <!-- STATISTICS -->
+        <div class="page hidden" id="page-stats">
+          <div class="stats-grid">
+            <div class="stat-card glass fade-in"><div class="stat-icon i-blue"><i class="fa-solid fa-users"></i></div><div><p>Total Students</p><h3 id="s2Total">0</h3></div></div>
+            <div class="stat-card glass fade-in"><div class="stat-icon i-sky"><i class="fa-solid fa-percent"></i></div><div><p>Average Marks</p><h3 id="s2Avg">0</h3></div></div>
+            <div class="stat-card glass fade-in"><div class="stat-icon i-green"><i class="fa-solid fa-trophy"></i></div><div><p>Highest Marks</p><h3 id="s2High">0</h3></div></div>
+            <div class="stat-card glass fade-in"><div class="stat-icon i-red"><i class="fa-solid fa-chart-line"></i></div><div><p>Lowest Marks</p><h3 id="s2Low">0</h3></div></div>
+          </div>
+          <div class="dash-grid">
+            <div class="panel glass fade-in">
+              <div class="panel-head"><h3><i class="fa-solid fa-book"></i> Course-wise</h3></div>
+              <div id="courseStats" class="progress-list"></div>
+            </div>
+            <div class="panel glass fade-in">
+              <div class="panel-head"><h3><i class="fa-solid fa-venus-mars"></i> Gender Distribution</h3></div>
+              <div id="genderStats" class="pct-grid"></div>
+            </div>
+          </div>
+        </div>
+        <!-- SETTINGS -->
+        <div class="page hidden" id="page-settings">
+          <div class="dash-grid">
+            <div class="panel glass fade-in">
+              <div class="panel-head"><h3><i class="fa-solid fa-user"></i> Profile</h3></div>
+              <div class="profile-mini">
+                <div class="avatar big">AD</div>
+                <div>
+                  <h4>Admin User</h4>
+                  <p>admin@edupanel.com</p>
+                  <span class="badge">Super Admin</span>
+                </div>
+              </div>
+              <div class="field"><label>Full Name</label><input type="text" value="Admin User" /></div>
+              <div class="field"><label>Email</label><input type="email" value="admin@edupanel.com" /></div>
+              <button class="btn primary ripple"><i class="fa-solid fa-check"></i> Save Profile</button>
+            </div>
+            <div class="panel glass fade-in">
+              <div class="panel-head"><h3><i class="fa-solid fa-sliders"></i> Preferences</h3></div>
+              <div class="setting-row">
+                <div><strong>Dark Mode</strong><p>Switch to a darker interface</p></div>
+                <label class="switch"><input type="checkbox" id="darkToggle"><span></span></label>
+              </div>
+              <div class="setting-row">
+                <div><strong>Light Mode</strong><p>Bright and clean layout</p></div>
+                <label class="switch"><input type="checkbox" id="lightToggle" checked><span></span></label>
+              </div>
+              <div class="setting-row">
+                <div><strong>Notifications</strong><p>Enable in-app notifications</p></div>
+                <label class="switch"><input type="checkbox" checked><span></span></label>
+              </div>
+              <hr class="sep" />
+              <h4>Change Password</h4>
+              <div class="field"><label>Current Password</label><input type="password" /></div>
+              <div class="grid-2">
+                <div class="field"><label>New Password</label><input type="password" /></div>
+                <div class="field"><label>Confirm Password</label><input type="password" /></div>
+              </div>
+              <div class="form-actions">
+                <button class="btn primary ripple"><i class="fa-solid fa-key"></i> Update Password</button>
+                <button class="btn danger ripple" id="logoutBtn2"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <!-- Confirm Modal -->
+  <div class="modal-wrap hidden" id="confirmModal">
+    <div class="modal glass">
+      <div class="modal-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+      <h3>Are you sure?</h3>
+      <p id="confirmText">This action cannot be undone.</p>
+      <div class="form-actions center">
+        <button class="btn ghost ripple" id="confirmNo">Cancel</button>
+        <button class="btn danger ripple" id="confirmYes">Delete</button>
+      </div>
+    </div>
+  </div>
+  <!-- Toast -->
+  <div class="toast-wrap" id="toastWrap"></div>
+  <script src="script.js"></script>
+</body>
+</html>
